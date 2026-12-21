@@ -137,17 +137,17 @@
     let height = 0;
     let dpr = 1;
 
-    // Seed whimsical floating cells that drift with the grid and breathe in/out
-    const floaters = Array.from({ length: 28 }, (_, i) => ({
-      gx: (i * 17 + 5) % 41,
-      gy: (i * 23 + 11) % 31,
+    // Seed whimsical floating cells in world-grid coordinates so they glide smoothly without wrap jumps
+    const floaters = Array.from({ length: 24 }, (_, i) => ({
+      wx: ((i * 197 + 43) % 1600),
+      wy: ((i * 251 + 79) % 1200),
       phase: i * 0.93,
-      speed: 0.35 + (i % 7) * 0.08,
+      speed: 0.28 + (i % 7) * 0.06,
       color: zenTints[i % zenTints.length],
     }));
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
@@ -162,54 +162,52 @@
       const t = reducedMotion ? 0 : timeMs * 0.001;
       ctx.clearRect(0, 0, width, height);
 
-      // Gentle whimsical drift: steady slow diagonal glide + subtle organic sway
-      const driftX = t * 5.2 + Math.sin(t * 0.28) * 14;
-      const driftY = t * 3.6 + Math.cos(t * 0.22) * 10;
+      // Silky sub-pixel drift: gentle diagonal glide + slow organic breeze sway
+      const driftX = t * 4.5 + Math.sin(t * 0.22) * 16;
+      const driftY = t * 3.1 + Math.cos(t * 0.18) * 12;
       const ox = ((driftX % cellSize) + cellSize) % cellSize;
       const oy = ((driftY % cellSize) + cellSize) % cellSize;
 
-      // 1. Soft breathing tinted squares locked to the drifting grid
-      const colsVis = Math.ceil(width / cellSize) + 2;
-      const rowsVis = Math.ceil(height / cellSize) + 2;
-      const baseCol = Math.floor(driftX / cellSize);
-      const baseRow = Math.floor(driftY / cellSize);
+      // 1. Soft breathing tinted squares locked to the drifting grid (sub-pixel smooth)
+      const wrapW = Math.ceil(width / cellSize + 3) * cellSize;
+      const wrapH = Math.ceil(height / cellSize + 3) * cellSize;
 
       for (const fl of floaters) {
         const pulse = Math.sin(t * fl.speed + fl.phase) * 0.5 + 0.5;
-        const alpha = 0.025 + Math.pow(pulse, 2.2) * 0.11;
-        // Wrap floater smoothly inside visible viewport grid
-        const localC = (((fl.gx + baseCol) % colsVis) + colsVis) % colsVis - 1;
-        const localR = (((fl.gy + baseRow) % rowsVis) + rowsVis) % rowsVis - 1;
-        const x = localC * cellSize + ox + 2;
-        const y = localR * cellSize + oy + 2;
+        const alpha = 0.02 + Math.pow(pulse, 2.2) * 0.085;
+        const rawX = (((fl.wx + driftX) % wrapW) + wrapW) % wrapW - cellSize;
+        const rawY = (((fl.wy + driftY) % wrapH) + wrapH) % wrapH - cellSize;
+        // Snap square to the nearest grid cell relative to (ox, oy) cleanly
+        const cellX = Math.floor((rawX - ox) / cellSize) * cellSize + ox + 2;
+        const cellY = Math.floor((rawY - oy) / cellSize) * cellSize + oy + 2;
         const [r, g, b] = fl.color;
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
-        ctx.fillRect(x, y, cellSize - 4, cellSize - 4);
+        ctx.fillRect(cellX, cellY, cellSize - 4, cellSize - 4);
       }
 
-      // 2. Hairline Zen grid lines with subtle breathing opacity
-      const lineAlpha = 0.042 + Math.sin(t * 0.45) * 0.01;
+      // 2. Sub-pixel smooth hairline Zen grid lines (no Math.round jitter)
+      const lineAlpha = 0.038 + Math.sin(t * 0.35) * 0.008;
       ctx.strokeStyle = `rgba(44, 45, 48, ${lineAlpha.toFixed(3)})`;
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 0.75;
       ctx.beginPath();
-      for (let x = ox; x <= width; x += cellSize) {
-        const px = Math.round(x) + 0.5;
-        ctx.moveTo(px, 0);
-        ctx.lineTo(px, height);
+      for (let x = ox - cellSize; x <= width + cellSize; x += cellSize) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
       }
-      for (let y = oy; y <= height; y += cellSize) {
-        const py = Math.round(y) + 0.5;
-        ctx.moveTo(0, py);
-        ctx.lineTo(width, py);
+      for (let y = oy - cellSize; y <= height + cellSize; y += cellSize) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
       }
       ctx.stroke();
 
-      // 3. Tiny glowing intersection sparkles riding a slow diagonal breeze
-      const dotAlpha = 0.075 + Math.cos(t * 0.6) * 0.02;
+      // 3. Delicate drifting intersection dots
+      const dotAlpha = 0.06 + Math.cos(t * 0.45) * 0.015;
       ctx.fillStyle = `rgba(44, 45, 48, ${dotAlpha.toFixed(3)})`;
       for (let x = ox; x <= width; x += cellSize * 3) {
         for (let y = oy; y <= height; y += cellSize * 3) {
-          ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
+          ctx.beginPath();
+          ctx.arc(x, y, 1.05, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
 
@@ -257,18 +255,18 @@
     const startInt = ymToInt(startMonth);
     const elapsedCount = Math.max(0, Math.min(cols * rows, nowInt - startInt + 1));
 
-    // Serene 3-stop Zen mineral gradient across the 30x30 field:
-    // top-left: mineral indigo-slate -> center: calm sage-teal -> bottom-right: warm ochre-terracotta
-    const gradA = [74, 102, 134];
-    const gradB = [108, 146, 138];
-    const gradC = [204, 136, 92];
+    // Hushed, low-saturation Zen stone & mineral wash across the 30x30 field:
+    // soft sumi-mist -> quiet lichen-sage -> warm sand-stone
+    const gradA = [118, 125, 130];
+    const gradB = [138, 146, 138];
+    const gradC = [166, 152, 135];
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let rafId = null;
 
     function draw(timeMs) {
-      const t = reducedMotion ? 0 : timeMs * 0.00075;
+      const t = reducedMotion ? 0 : timeMs * 0.00055;
       ctx.clearRect(0, 0, cssSize, cssSize);
 
       const cx = (cols - 1) / 2;
@@ -281,24 +279,23 @@
           const y = pad + r * step + (step - dotSize) / 2;
 
           const dist = Math.hypot(c - cx, r - cy);
-          const wave = Math.sin(t - dist * 0.26) * 0.5 + 0.5;
+          const wave = Math.sin(t - dist * 0.24) * 0.5 + 0.5;
 
-          // Diagonal gradient position gently shifting with time
-          const gPos = Math.max(0, Math.min(1, (c + r) / (cols + rows - 2) + Math.sin(t * 0.6) * 0.08));
+          const gPos = Math.max(0, Math.min(1, (c + r) / (cols + rows - 2) + Math.sin(t * 0.5) * 0.06));
           const [gr, gg, gb] =
             gPos < 0.5 ? mixRgb(gradA, gradB, gPos * 2) : mixRgb(gradB, gradC, (gPos - 0.5) * 2);
 
           const compiledColor = compiledByIdx.get(idx);
           if (compiledColor) {
-            ctx.globalAlpha = 0.85 + wave * 0.15;
+            ctx.globalAlpha = 0.72 + wave * 0.22;
             ctx.fillStyle = compiledColor;
-            ctx.fillRect(x - 0.7, y - 0.7, dotSize + 1.4, dotSize + 1.4);
+            ctx.fillRect(x - 0.5, y - 0.5, dotSize + 1.0, dotSize + 1.0);
           } else if (idx < elapsedCount) {
-            ctx.globalAlpha = 0.55 + wave * 0.30;
+            ctx.globalAlpha = 0.36 + wave * 0.18;
             ctx.fillStyle = `rgb(${gr}, ${gg}, ${gb})`;
             ctx.fillRect(x, y, dotSize, dotSize);
           } else {
-            ctx.globalAlpha = 0.18 + wave * 0.16;
+            ctx.globalAlpha = 0.13 + wave * 0.10;
             ctx.fillStyle = `rgb(${gr}, ${gg}, ${gb})`;
             ctx.fillRect(x, y, dotSize, dotSize);
           }
