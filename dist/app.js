@@ -630,8 +630,8 @@
     state.manifest = await res.json();
     state.compiledMonths = Object.keys(state.manifest.months || {}).sort();
 
-    const defaultStyle = state.manifest.defaultStyle || state.manifest.styles[0]?.id || PURE_COLOR_ID;
-    buildGroupedButtons(els.switcher, (sid) => setGlobalStyle(sid, true), defaultStyle, true, null);
+    const defaultStyle = state.manifest.defaultStyle || state.manifest.styles[0]?.id;
+    buildGroupedButtons(els.switcher, (sid) => setGlobalStyle(sid, true), defaultStyle, false, null);
     renderGrid();
     setGlobalStyle(defaultStyle, false);
     startBackgroundGrid();

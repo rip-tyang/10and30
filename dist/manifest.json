@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T19:55:00Z",
+  "generatedAt": "2026-12-21T20:00:10Z",
   "grid": {
     "columns": 30,
     "rows": 30,
@@ -54,7 +54,7 @@
       "track": "chronicle",
       "label": "Gouache Storybook",
       "description": "Warm hand-painted gouache scenes capturing people, places, and daily life",
-      "sprite": "sprites/ghibli_gouache.webp?v=afc4eab2",
+      "sprite": "sprites/ghibli_gouache.webp?v=b693e11c",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 1
@@ -64,7 +64,7 @@
       "track": "chronicle",
       "label": "Ligne Claire",
       "description": "Crisp ink-and-wash vignettes of everyday moments, people, and objects",
-      "sprite": "sprites/ligne_claire.webp?v=e3dd0925",
+      "sprite": "sprites/ligne_claire.webp?v=86e28ae8",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 1
