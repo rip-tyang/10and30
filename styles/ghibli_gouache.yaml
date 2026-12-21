@@ -1,0 +1,27 @@
+id: ghibli_gouache
+active: true
+track: chronicle
+label: "Gouache Storybook"
+display_name: "Hand-Painted Gouache Storybook"
+description: "Warm hand-painted gouache scenes capturing people, places, and daily life"
+version: 1
+crop_margin: 0.0
+
+medium_anchor: >
+  Warm hand-painted gouache and watercolor storybook illustration on cold-press
+  paper, in the serene, poetic spirit of classic Japanese animated film background
+  art. Soft visible brushwork, luminous dappled sunlight, rich lived-in everyday
+  detail, and gentle stylized characters (shown naturally in three-quarter or
+  candid views, never photorealistic portraits).
+
+composition_rules: >
+  Full-bleed edge-to-edge 1:1 square illustration with no borders or frames.
+  Weave ALL mentioned people, places, objects, and activities from the chronicle
+  naturally into one cohesive, inviting lived-in scene with clear foreground,
+  midground, and background depth. Maintain harmonious color balance so it reads
+  warmly at 28px thumbnail scale and rewards close discovery at 1024px.
+
+negative_constraints: >
+  Zero readable text, zero letters, zero numbers, zero signage, zero labels,
+  zero speech bubbles, zero watermarks, zero harsh comic panel borders, zero
+  photorealism or uncanny faces.

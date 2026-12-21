@@ -41,23 +41,27 @@ from pipeline.extract import (
 
 CACHE_DIR = REPO_ROOT / ".cache"
 BRIEFS_DIR = CACHE_DIR / "briefs"
+BRIEF_SCHEMA_VERSION = 2
 
 SYSTEM_PROMPT = """You are an artistic director distilling a person's private monthly journal highlights into an anonymized, poetic visual brief for a 1:1 square fine-art tile.
 
 STRICT PRIVACY & ARTISTIC RULES:
-1. Strip ALL proper nouns, people's names, company/product names, street addresses, specific organizations, and identifiable faces from every field.
+1. Strip ALL personal proper nouns, real names, company/product names, street addresses, and specific identifiable faces from every field. Translate personal relationships into warm generic roles (e.g. "his wife", "a close friend", "a couple") rather than using names or nicknames.
 2. `shared`: Establish one cohesive `emotional_arc` (1 sentence), 3-5 `mood_keywords`, and a 4-color evocative `palette` (e.g. "deep slate indigo", "muted amber glow", "cool winter mist", "raw linen").
 3. `mood` (for Abstract styles):
    - MUST contain ZERO concrete objects, places, people, or literal events. Purely emotional, chromatic, atmospheric, and textural.
    - `vectors`: five floats strictly between 0.0 and 1.0: `valence` (0=melancholic/heavy, 1=joyful/uplifting), `energy` (0=still/quiet, 1=kinetic/intense), `warmth` (0=cool/crisp, 1=warm/cozy), `density` (0=sparse/minimal, 1=layered/rich), `tension` (0=serene/resolved, 1=charged/restless).
    - `movement`: 1 short phrase describing abstract visual flow or drift.
    - `texture_feel`: 1 short phrase describing tactile surface quality.
-4. `scene` (for Illustrative / Narrative styles):
+4. `scene` (for Symbolic Illustrative styles):
    - Unify the month into ONE single serene, symbolic `hero_setting` (never a cluttered collage or split panels).
    - `symbolic_motifs`: 2 to 3 anonymous symbolic objects or natural elements woven naturally into that single setting.
    - ZERO readable text, letters, numbers, logos, signs, or identifiable faces.
    - `lighting`: 1 short phrase describing light quality and contrast.
    - `composition_focus`: 1 short phrase describing framing and depth.
+5. `chronicle` (for Detailed Life-Chronicle Illustrative styles):
+   - Reflect ALL concrete details mentioned in the raw notes — specifically `people` (by relationship/role, e.g. "the author and his wife"), `activities` (what they did), `objects_and_places` (every distinct food, item, landmark, room, or nature spot mentioned), unified into one rich, cohesive lived-in `setting` and `composition`.
+   - Still keep ZERO readable text, zero real names, and zero photorealistic faces.
 
 Return ONLY valid JSON matching the exact schema:
 {
@@ -82,6 +86,13 @@ Return ONLY valid JSON matching the exact schema:
     "symbolic_motifs": ["string", "string"],
     "lighting": "string",
     "composition_focus": "string"
+  },
+  "chronicle": {
+    "setting": "string",
+    "people": ["string", "..."],
+    "activities": ["string", "..."],
+    "objects_and_places": ["string", "..."],
+    "composition": "string"
   }
 }
 """
@@ -116,11 +127,39 @@ def _clamp01(val: Any, default: float = 0.5) -> float:
     return round(max(0.0, min(1.0, f)), 3)
 
 
+def _load_private_aliases() -> str:
+    """Load optional private alias hints from .env (never committed or printed)."""
+    load_dotenv(REPO_ROOT / ".env")
+    raw = os.environ.get("DISTILL_ALIASES", "").strip()
+    if not raw:
+        return ""
+    lines = []
+    for pair in raw.split(";"):
+        if "=" in pair:
+            k, v = pair.split("=", 1)
+            k, v = k.strip(), v.strip()
+            if k and v:
+                lines.append(f"- '{k}' refers to {v} (render visually as that relationship role, never write the name/nickname as text).")
+    if not lines:
+        return ""
+    return "\nPRIVATE AUTHOR CONTEXT (use to understand relationships, never output names/nicknames):\n" + "\n".join(lines) + "\n"
+
+
+def _brief_is_current(cached: Optional[Dict[str, Any]], source_hash: str) -> bool:
+    return (
+        cached is not None
+        and cached.get("source_hash") == source_hash
+        and int(cached.get("schema_version", 1)) >= BRIEF_SCHEMA_VERSION
+        and isinstance(cached.get("chronicle"), dict)
+    )
+
+
 def _validate_brief(raw: Dict[str, Any], month: str, source_hash: str) -> Dict[str, Any]:
     shared = raw.get("shared") or {}
     mood = raw.get("mood") or {}
     vectors = mood.get("vectors") or {}
     scene = raw.get("scene") or {}
+    chronicle = raw.get("chronicle") or {}
 
     palette = [str(c).strip() for c in (shared.get("palette") or []) if str(c).strip()][:5]
     if len(palette) < 3:
@@ -134,7 +173,12 @@ def _validate_brief(raw: Dict[str, Any], month: str, source_hash: str) -> Dict[s
     if len(motifs) < 2:
         motifs = motifs + ["a warm lantern glow", "a quiet horizon of trees"][len(motifs) :]
 
+    people = [str(p).strip() for p in (chronicle.get("people") or []) if str(p).strip()][:8]
+    activities = [str(a).strip() for a in (chronicle.get("activities") or []) if str(a).strip()][:10]
+    objects_places = [str(o).strip() for o in (chronicle.get("objects_and_places") or []) if str(o).strip()][:12]
+
     return {
+        "schema_version": BRIEF_SCHEMA_VERSION,
         "month": month,
         "source_hash": source_hash,
         "shared": {
@@ -164,6 +208,16 @@ def _validate_brief(raw: Dict[str, Any], month: str, source_hash: str) -> Dict[s
             or "soft twilight glow balanced with warm interior light",
             "composition_focus": str(scene.get("composition_focus", "")).strip()
             or "calm foreground elements framing an expansive atmospheric background",
+        },
+        "chronicle": {
+            "setting": str(chronicle.get("setting", "")).strip()
+            or str(scene.get("hero_setting", "")).strip()
+            or "A warm everyday neighborhood and home scene weaving the month's moments together",
+            "people": people or ["the author in a quiet candid moment"],
+            "activities": activities or ["everyday quiet routines and walks"],
+            "objects_and_places": objects_places or motifs,
+            "composition": str(chronicle.get("composition", "")).strip()
+            or "rich continuous storybook tableau linking foreground, midground, and background moments",
         },
     }
 
@@ -195,13 +249,14 @@ def distill_month(
     Returns `(brief_dict, was_regenerated)`.
     """
     cached = load_cached_brief(notes.month)
-    if not force and cached and cached.get("source_hash") == notes.source_hash:
+    if not force and _brief_is_current(cached, notes.source_hash):
         return cached, False
 
     if client is None:
         client = _get_genai_client()
 
     model = resolve_llm_model(config)
+    system_instruction = SYSTEM_PROMPT + _load_private_aliases()
     bullet_block = "\n".join(f"- {item}" for item in notes.items)
     user_prompt = (
         f"Month: {notes.month}\n"
@@ -214,7 +269,7 @@ def distill_month(
         model=model,
         contents=user_prompt,
         config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
+            system_instruction=system_instruction,
             response_mime_type="application/json",
             temperature=0.7,
         ),
@@ -270,7 +325,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     for month, notes in months.items():
         cached = load_cached_brief(month)
-        if not args.force and cached and cached.get("source_hash") == notes.source_hash:
+        if not args.force and _brief_is_current(cached, notes.source_hash):
             cached_hits += 1
             print(f"[cached]    {month}  ({notes.item_count} notes, hash unchanged)")
             continue

@@ -140,6 +140,18 @@ def pack_all(config: Optional[dict] = None) -> Dict[str, Any]:
     cache = load_build_cache()
     entries = cache.get("entries", {})
 
+    # Remove stale dist/ outputs belonging to deactivated styles
+    sprites_dir = DIST_DIR / "sprites"
+    tiles_dir = DIST_DIR / "tiles"
+    if sprites_dir.exists():
+        for sp in sprites_dir.glob("*.webp"):
+            if sp.stem not in style_map:
+                sp.unlink()
+    if tiles_dir.exists():
+        for td in tiles_dir.iterdir():
+            if td.is_dir() and td.name not in style_map:
+                shutil.rmtree(td)
+
     # Group valid entries by month
     months_entries: Dict[str, Dict[str, Dict[str, Any]]] = {}
     for entry in entries.values():

@@ -29,7 +29,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--source", help="Override NOTES_SOURCE_DIR from .env.")
     parser.add_argument("--config", type=Path, default=REPO_ROOT / "config.yaml")
     parser.add_argument("--month", help="Compile only a single month (YYYY-MM).")
-    parser.add_argument("--track", choices=["abstract", "narrative"], help="Filter by track.")
+    parser.add_argument("--track", choices=["abstract", "narrative", "chronicle"], help="Filter by track.")
     parser.add_argument("--style", help="Filter by style ID.")
     parser.add_argument("--candidates", type=int, help="Candidates per (month, style).")
     parser.add_argument("--force", action="store_true", help="Force regeneration ignoring cache.")

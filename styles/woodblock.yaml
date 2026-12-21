@@ -1,4 +1,5 @@
 id: woodblock
+active: false
 track: narrative
 label: "Shin-Hanga Woodblock"
 display_name: "Japanese Shin-Hanga Woodblock"

@@ -58,6 +58,8 @@ DEFAULT_STYLE_ORDER = [
     "risograph",
     "woodblock",
     "stained_glass",
+    "ghibli_gouache",
+    "ligne_claire",
 ]
 
 # Keyword -> RGB palette mapping used only for --mock procedural previews
@@ -119,8 +121,9 @@ COLOR_WORDS: Dict[str, Tuple[int, int, int]] = {
 def load_styles(
     track_filter: Optional[str] = None,
     style_filter: Optional[str] = None,
+    include_inactive: bool = False,
 ) -> List[Dict[str, Any]]:
-    """Load style YAML templates from styles/, with SHA-256 style_hash."""
+    """Load active style YAML templates from styles/, with SHA-256 style_hash."""
     if not STYLES_DIR.exists():
         raise FileNotFoundError(f"Styles directory not found: {STYLES_DIR}")
 
@@ -128,8 +131,12 @@ def load_styles(
     for path in sorted(STYLES_DIR.glob("*.yaml")):
         raw_bytes = path.read_bytes()
         data = yaml.safe_load(raw_bytes) or {}
+        is_active = bool(data.get("active", True))
+        if not include_inactive and not is_active:
+            continue
         style_id = data.get("id") or path.stem
         data["id"] = style_id
+        data["active"] = is_active
         data["style_hash"] = f"sha256:{hashlib.sha256(raw_bytes).hexdigest()}"
         data["crop_margin"] = float(data.get("crop_margin", 0.0))
         raw_styles[style_id] = data
@@ -205,6 +212,20 @@ def compose_prompt(brief: Dict[str, Any], style: Dict[str, Any], candidate_idx: 
             f"warmth={v['warmth']:.2f}, density={v['density']:.2f}, tension={v['tension']:.2f}\n"
             f"MOVEMENT: {mood['movement']}\n"
             f"TEXTURE FEEL: {mood['texture_feel']}"
+        )
+    elif track == "chronicle":
+        ch = brief.get("chronicle") or {}
+        people = "; ".join(ch.get("people") or [])
+        activities = "; ".join(ch.get("activities") or [])
+        objects_places = "; ".join(ch.get("objects_and_places") or [])
+        subject_block = (
+            f"EMOTIONAL TONE: {arc} ({keywords})\n"
+            f"COLOR PALETTE: {palette}\n"
+            f"LIVED-IN SETTING: {ch.get('setting', brief['scene']['hero_setting'])}\n"
+            f"PEOPLE TO DEPICT: {people or 'a quiet candid figure'}\n"
+            f"ACTIVITIES HAPPENING: {activities or 'everyday quiet moments'}\n"
+            f"SPECIFIC OBJECTS & PLACES TO INCLUDE: {objects_places or '; '.join(brief['scene']['symbolic_motifs'])}\n"
+            f"STORYBOOK COMPOSITION: {ch.get('composition', brief['scene']['composition_focus'])}"
         )
     else:
         scene = brief["scene"]
@@ -456,6 +477,59 @@ def _generate_mock_image(
         cx, cy = size // 2, size // 2
         draw.ellipse([cx - cr, cy - cr, cx + cr, cy + cr], fill=(*c2, 225), outline=lead, width=12)
 
+    elif sid == "ghibli_gouache":
+        # Warm storybook gouache sky, soft foliage silhouettes, glowing cottage window & path
+        for y in range(size):
+            t = y / (size - 1)
+            col = _blend(c3, c2, t * 0.85) if t < 0.55 else _blend(c2, c1, (t - 0.55) / 0.45)
+            draw.line([(0, y), (size, y)], fill=col)
+        # Soft gouache clouds
+        for _ in range(5):
+            cx = rng.randint(int(size * 0.15), int(size * 0.85))
+            cy = rng.randint(int(size * 0.12), int(size * 0.38))
+            rx = int(size * rng.uniform(0.12, 0.24))
+            ry = int(size * rng.uniform(0.05, 0.10))
+            draw.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(250, 245, 234, 175))
+        # Rolling painted meadow & warm path
+        draw.pieslice(
+            [-int(size * 0.2), int(size * 0.48), int(size * 1.2), int(size * 1.35)],
+            180,
+            360,
+            fill=(*_blend(c1, (92, 128, 96), 0.45), 240),
+        )
+        # Two tiny warm silhouettes walking together
+        for dx, h_frac in [(-24, 0.11), (18, 0.10)]:
+            px = size // 2 + dx + (35 if candidate_idx == 1 else -20)
+            py = int(size * 0.66)
+            hh = int(size * h_frac)
+            draw.ellipse([px - 14, py - hh - 26, px + 14, py - hh + 2], fill=(*c0, 235))
+            draw.rounded_rectangle([px - 18, py - hh, px + 18, py], radius=10, fill=(*c0, 235))
+        img = img.filter(ImageFilter.GaussianBlur(radius=size * 0.004))
+
+    elif sid == "ligne_claire":
+        # Crisp ink-and-watercolor editorial vignette tableau on warm cream paper
+        paper = (247, 243, 234)
+        img = Image.new("RGB", (size, size), paper)
+        draw = ImageDraw.Draw(img, "RGBA")
+        ink = (38, 42, 48, 235)
+        # Isometric / architectural memory planes with flat translucent watercolor fills
+        tiles = [
+            ([80, 120, 480, 460], c0),
+            ([520, 90, 940, 420], c2),
+            ([110, 510, 560, 910], c1),
+            ([600, 470, 930, 890], _blend(c2, c3, 0.35)),
+        ]
+        for box, col in tiles:
+            shift = 20 if candidate_idx == 1 else 0
+            b = [box[0] + shift, box[1], box[2] + shift, box[3]]
+            draw.rounded_rectangle(b, radius=24, fill=(*col, 130), outline=ink, width=4)
+        # Connecting delicate ink path
+        draw.line(
+            [(280, 290), (540, 460), (740, 680)],
+            fill=ink,
+            width=4,
+        )
+
     else:
         # Generic fallback for any future custom style
         for y in range(size):
@@ -491,8 +565,15 @@ def generate_review_html(cache: Dict[str, Any], styles: List[Dict[str, Any]]) ->
         cards_html: List[str] = []
         for entry in month_entries:
             sid = entry["style_id"]
-            st = style_map.get(sid, {"label": sid, "track": entry.get("track", "abstract")})
-            track_label = "Abstract" if st.get("track") == "abstract" else "Illustrative"
+            if sid not in style_map:
+                continue
+            st = style_map[sid]
+            track_name = st.get("track", "abstract")
+            track_label = (
+                "Abstract"
+                if track_name == "abstract"
+                else ("Chronicle" if track_name == "chronicle" else "Illustrative")
+            )
             mock_badge = '<span class="badge mock">mock</span>' if entry.get("mock") else ""
             sel_idx = int(entry.get("selected_index", 0))
 
@@ -831,7 +912,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--month", help="Generate only for a single month (YYYY-MM).")
     parser.add_argument(
         "--track",
-        choices=["abstract", "narrative"],
+        choices=["abstract", "narrative", "chronicle"],
         help="Filter styles by track.",
     )
     parser.add_argument("--style", help="Filter to a single style ID (e.g. risograph).")

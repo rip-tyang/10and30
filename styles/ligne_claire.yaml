@@ -1,0 +1,27 @@
+id: ligne_claire
+active: true
+track: chronicle
+label: "Ligne Claire"
+display_name: "Ligne Claire Memory Map"
+description: "Crisp ink-and-wash vignettes of everyday moments, people, and objects"
+version: 1
+crop_margin: 0.0
+
+medium_anchor: >
+  Clean Japanese editorial ink-and-watercolor illustration blending classic
+  ligne claire fine-liner pen outlines with airy translucent watercolor washes
+  on warm cream paper. Expressive, charming miniature storytelling that captures
+  specific everyday objects, foods, places, and candid human moments with clarity
+  and quiet Zen warmth.
+
+composition_rules: >
+  Full-bleed edge-to-edge 1:1 square illustration with no outer border or margin.
+  Arrange ALL key people, places, objects, and activities from the chronicle into
+  one continuous, whimsical illustrated tableau (such as an isometric room, scenic
+  path, or flowing bird's-eye neighborhood view) with generous breathing space and
+  clear silhouettes legible at both 28px and 1024px.
+
+negative_constraints: >
+  Zero readable text, zero letters, zero numbers, zero street signs, zero logos,
+  zero speech bubbles, zero rigid grid-panel boxes, zero watermarks, zero
+  photorealistic faces.

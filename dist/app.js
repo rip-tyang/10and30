@@ -328,6 +328,7 @@
     const groups = [
       { label: "Abstract", items: state.manifest.styles.filter((s) => s.track === "abstract") },
       { label: "Illustrative", items: state.manifest.styles.filter((s) => s.track === "narrative") },
+      { label: "Chronicle", items: state.manifest.styles.filter((s) => s.track === "chronicle") },
     ];
     if (includePureColor) {
       groups.push({
