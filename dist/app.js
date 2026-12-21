@@ -116,12 +116,10 @@
     const elapsedCount = Math.max(0, Math.min(cols * rows, nowInt - startInt + 1));
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
 
     let rafId = null;
 
     function draw(timeMs) {
-      const isDark = darkMQ.matches;
       const t = reducedMotion ? 0 : timeMs * 0.00055;
       ctx.clearRect(0, 0, cssSize, cssSize);
 
@@ -143,12 +141,12 @@
             ctx.fillStyle = compiledColor;
             ctx.fillRect(x - 0.8, y - 0.8, dotSize + 1.6, dotSize + 1.6);
           } else if (idx < elapsedCount) {
-            ctx.globalAlpha = (isDark ? 0.28 : 0.24) + wave * 0.12;
-            ctx.fillStyle = isDark ? "#e8e6df" : "#202124";
+            ctx.globalAlpha = 0.20 + wave * 0.12;
+            ctx.fillStyle = "#2c2d30";
             ctx.fillRect(x, y, dotSize, dotSize);
           } else {
-            ctx.globalAlpha = (isDark ? 0.07 : 0.08) + wave * 0.05;
-            ctx.fillStyle = isDark ? "#e8e6df" : "#202124";
+            ctx.globalAlpha = 0.06 + wave * 0.05;
+            ctx.fillStyle = "#2c2d30";
             ctx.fillRect(x, y, dotSize, dotSize);
           }
         }
@@ -159,10 +157,6 @@
         rafId = window.requestAnimationFrame(draw);
       }
     }
-
-    darkMQ.addEventListener("change", () => {
-      if (reducedMotion) draw(0);
-    });
 
     if (reducedMotion) {
       draw(0);

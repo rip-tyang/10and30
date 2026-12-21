@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T17:59:50Z",
+  "generatedAt": "2026-12-21T19:40:04Z",
   "grid": {
     "columns": 30,
     "rows": 30,
@@ -14,7 +14,7 @@
       "track": "abstract",
       "label": "Color-Field Wash",
       "description": "Translucent pigment veils on raw canvas",
-      "sprite": "sprites/colorfield.webp?v=7195313f",
+      "sprite": "sprites/colorfield.webp?v=0d2f0fc9",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 1
@@ -24,7 +24,7 @@
       "track": "abstract",
       "label": "Sumi Ink Wash",
       "description": "Diluted ink and mineral wash on washi paper",
-      "sprite": "sprites/ink_wash.webp?v=8ee03f6e",
+      "sprite": "sprites/ink_wash.webp?v=d4887a48",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 1
@@ -34,7 +34,7 @@
       "track": "abstract",
       "label": "Geometric Light",
       "description": "Softly diffused nested light planes",
-      "sprite": "sprites/geometric_light.webp?v=62ed86ee",
+      "sprite": "sprites/geometric_light.webp?v=853803a6",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 1
@@ -44,7 +44,7 @@
       "track": "narrative",
       "label": "Risograph Print",
       "description": "Limited-ink halftone graphic print",
-      "sprite": "sprites/risograph.webp?v=cb3c691b",
+      "sprite": "sprites/risograph.webp?v=b80b19e0",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 1
@@ -54,7 +54,7 @@
       "track": "narrative",
       "label": "Shin-Hanga Woodblock",
       "description": "Sumi ink outlines with soft atmospheric gradients",
-      "sprite": "sprites/woodblock.webp?v=8951c305",
+      "sprite": "sprites/woodblock.webp?v=efb7ab7c",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 1
@@ -64,7 +64,7 @@
       "track": "narrative",
       "label": "Stained Glass",
       "description": "Jewel-toned glass panels with dark leading",
-      "sprite": "sprites/stained_glass.webp?v=4818a5c7",
+      "sprite": "sprites/stained_glass.webp?v=abf20141",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 1
@@ -72,10 +72,26 @@
   ],
   "eras": [],
   "months": {
+    "2026-01": {
+      "index": 36,
+      "spritePos": [
+        0,
+        0
+      ],
+      "color": "#baac8d",
+      "styles": [
+        "colorfield",
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "woodblock",
+        "stained_glass"
+      ]
+    },
     "2026-06": {
       "index": 41,
       "spritePos": [
-        0,
+        1,
         0
       ],
       "color": "#828e69",
@@ -91,7 +107,7 @@
     "2026-07": {
       "index": 42,
       "spritePos": [
-        1,
+        2,
         0
       ],
       "color": "#394450",
@@ -107,7 +123,7 @@
     "2026-08": {
       "index": 43,
       "spritePos": [
-        2,
+        3,
         0
       ],
       "color": "#cb9c73",
@@ -123,7 +139,7 @@
     "2026-09": {
       "index": 44,
       "spritePos": [
-        3,
+        4,
         0
       ],
       "color": "#ce924f",
@@ -139,7 +155,7 @@
     "2026-10": {
       "index": 45,
       "spritePos": [
-        4,
+        5,
         0
       ],
       "color": "#dba563",
