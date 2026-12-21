@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T20:00:10Z",
+  "generatedAt": "2026-12-21T21:30:02Z",
   "grid": {
     "columns": 30,
     "rows": 30,
@@ -14,71 +14,711 @@
       "track": "abstract",
       "label": "Sumi Ink Wash",
       "description": "Diluted ink and mineral wash on washi paper",
-      "sprite": "sprites/ink_wash.webp?v=d4887a48",
+      "sprite": "sprites/ink_wash.webp?v=6e2607d1",
       "tileSize": 128,
       "spriteCols": 30,
-      "spriteRows": 1
+      "spriteRows": 2
     },
     {
       "id": "geometric_light",
       "track": "abstract",
       "label": "Geometric Light",
       "description": "Softly diffused nested light planes",
-      "sprite": "sprites/geometric_light.webp?v=853803a6",
+      "sprite": "sprites/geometric_light.webp?v=1c96e2b6",
       "tileSize": 128,
       "spriteCols": 30,
-      "spriteRows": 1
+      "spriteRows": 2
     },
     {
       "id": "risograph",
       "track": "narrative",
       "label": "Risograph Print",
       "description": "Limited-ink halftone graphic print",
-      "sprite": "sprites/risograph.webp?v=b80b19e0",
+      "sprite": "sprites/risograph.webp?v=a511bc11",
       "tileSize": 128,
       "spriteCols": 30,
-      "spriteRows": 1
+      "spriteRows": 2
     },
     {
       "id": "stained_glass",
       "track": "narrative",
       "label": "Stained Glass",
       "description": "Jewel-toned glass panels with dark leading",
-      "sprite": "sprites/stained_glass.webp?v=abf20141",
+      "sprite": "sprites/stained_glass.webp?v=d2b63ca2",
       "tileSize": 128,
       "spriteCols": 30,
-      "spriteRows": 1
+      "spriteRows": 2
     },
     {
       "id": "ghibli_gouache",
       "track": "chronicle",
       "label": "Gouache Storybook",
       "description": "Warm hand-painted gouache scenes capturing people, places, and daily life",
-      "sprite": "sprites/ghibli_gouache.webp?v=b693e11c",
+      "sprite": "sprites/ghibli_gouache.webp?v=9a8ba806",
       "tileSize": 128,
       "spriteCols": 30,
-      "spriteRows": 1
+      "spriteRows": 2
     },
     {
       "id": "ligne_claire",
       "track": "chronicle",
       "label": "Ligne Claire",
       "description": "Crisp ink-and-wash vignettes of everyday moments, people, and objects",
-      "sprite": "sprites/ligne_claire.webp?v=86e28ae8",
+      "sprite": "sprites/ligne_claire.webp?v=8900ad63",
       "tileSize": 128,
       "spriteCols": 30,
-      "spriteRows": 1
+      "spriteRows": 2
     }
   ],
   "eras": [],
   "months": {
-    "2026-01": {
-      "index": 36,
+    "2023-01": {
+      "index": 0,
       "spritePos": [
         0,
         0
       ],
-      "color": "#dbccb8",
+      "color": "#dee0de",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-02": {
+      "index": 1,
+      "spritePos": [
+        1,
+        0
+      ],
+      "color": "#727682",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-03": {
+      "index": 2,
+      "spritePos": [
+        2,
+        0
+      ],
+      "color": "#9d9e9d",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-04": {
+      "index": 3,
+      "spritePos": [
+        3,
+        0
+      ],
+      "color": "#2b4148",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-05": {
+      "index": 4,
+      "spritePos": [
+        4,
+        0
+      ],
+      "color": "#c7c4b4",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-06": {
+      "index": 5,
+      "spritePos": [
+        5,
+        0
+      ],
+      "color": "#c9c9c2",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-07": {
+      "index": 6,
+      "spritePos": [
+        6,
+        0
+      ],
+      "color": "#a4a5a5",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-08": {
+      "index": 7,
+      "spritePos": [
+        7,
+        0
+      ],
+      "color": "#8e8375",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-09": {
+      "index": 8,
+      "spritePos": [
+        8,
+        0
+      ],
+      "color": "#a5998c",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-10": {
+      "index": 9,
+      "spritePos": [
+        9,
+        0
+      ],
+      "color": "#abb0af",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-11": {
+      "index": 10,
+      "spritePos": [
+        10,
+        0
+      ],
+      "color": "#d1cdcc",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2023-12": {
+      "index": 11,
+      "spritePos": [
+        11,
+        0
+      ],
+      "color": "#b3b6b9",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-01": {
+      "index": 12,
+      "spritePos": [
+        12,
+        0
+      ],
+      "color": "#b0b2b6",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-02": {
+      "index": 13,
+      "spritePos": [
+        13,
+        0
+      ],
+      "color": "#dfccc5",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-03": {
+      "index": 14,
+      "spritePos": [
+        14,
+        0
+      ],
+      "color": "#969ea5",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-04": {
+      "index": 15,
+      "spritePos": [
+        15,
+        0
+      ],
+      "color": "#dac8bd",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-05": {
+      "index": 16,
+      "spritePos": [
+        16,
+        0
+      ],
+      "color": "#cabcae",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-06": {
+      "index": 17,
+      "spritePos": [
+        17,
+        0
+      ],
+      "color": "#9f9494",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-07": {
+      "index": 18,
+      "spritePos": [
+        18,
+        0
+      ],
+      "color": "#67777d",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-08": {
+      "index": 19,
+      "spritePos": [
+        19,
+        0
+      ],
+      "color": "#93999a",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-09": {
+      "index": 20,
+      "spritePos": [
+        20,
+        0
+      ],
+      "color": "#8c8f8f",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-10": {
+      "index": 21,
+      "spritePos": [
+        21,
+        0
+      ],
+      "color": "#bdab99",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-11": {
+      "index": 22,
+      "spritePos": [
+        22,
+        0
+      ],
+      "color": "#bfa99f",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2024-12": {
+      "index": 23,
+      "spritePos": [
+        23,
+        0
+      ],
+      "color": "#343441",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-01": {
+      "index": 24,
+      "spritePos": [
+        24,
+        0
+      ],
+      "color": "#828d97",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-02": {
+      "index": 25,
+      "spritePos": [
+        25,
+        0
+      ],
+      "color": "#8c8a99",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-03": {
+      "index": 26,
+      "spritePos": [
+        26,
+        0
+      ],
+      "color": "#96b0b4",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-04": {
+      "index": 27,
+      "spritePos": [
+        27,
+        0
+      ],
+      "color": "#a99ea3",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-05": {
+      "index": 28,
+      "spritePos": [
+        28,
+        0
+      ],
+      "color": "#e2d8c9",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-06": {
+      "index": 29,
+      "spritePos": [
+        29,
+        0
+      ],
+      "color": "#c7b79e",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-07": {
+      "index": 30,
+      "spritePos": [
+        0,
+        1
+      ],
+      "color": "#9b9d9c",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-08": {
+      "index": 31,
+      "spritePos": [
+        1,
+        1
+      ],
+      "color": "#cabaae",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-09": {
+      "index": 32,
+      "spritePos": [
+        2,
+        1
+      ],
+      "color": "#bdb49e",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-10": {
+      "index": 33,
+      "spritePos": [
+        3,
+        1
+      ],
+      "color": "#9c8774",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-11": {
+      "index": 34,
+      "spritePos": [
+        4,
+        1
+      ],
+      "color": "#b0b0b1",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2025-12": {
+      "index": 35,
+      "spritePos": [
+        5,
+        1
+      ],
+      "color": "#c1beb9",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2026-01": {
+      "index": 36,
+      "spritePos": [
+        6,
+        1
+      ],
+      "color": "#bbb9b0",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2026-02": {
+      "index": 37,
+      "spritePos": [
+        7,
+        1
+      ],
+      "color": "#544c52",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2026-03": {
+      "index": 38,
+      "spritePos": [
+        8,
+        1
+      ],
+      "color": "#c8c2ba",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2026-04": {
+      "index": 39,
+      "spritePos": [
+        9,
+        1
+      ],
+      "color": "#a29d8f",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2026-05": {
+      "index": 40,
+      "spritePos": [
+        10,
+        1
+      ],
+      "color": "#b9bcb3",
       "styles": [
         "ink_wash",
         "geometric_light",
@@ -91,10 +731,10 @@
     "2026-06": {
       "index": 41,
       "spritePos": [
-        1,
-        0
+        11,
+        1
       ],
-      "color": "#bbb7b0",
+      "color": "#b2a290",
       "styles": [
         "ink_wash",
         "geometric_light",
@@ -107,10 +747,10 @@
     "2026-07": {
       "index": 42,
       "spritePos": [
-        2,
-        0
+        12,
+        1
       ],
-      "color": "#c8b19c",
+      "color": "#92979a",
       "styles": [
         "ink_wash",
         "geometric_light",
@@ -123,10 +763,10 @@
     "2026-08": {
       "index": 43,
       "spritePos": [
-        3,
-        0
+        13,
+        1
       ],
-      "color": "#8b928a",
+      "color": "#cec6bc",
       "styles": [
         "ink_wash",
         "geometric_light",
@@ -139,10 +779,10 @@
     "2026-09": {
       "index": 44,
       "spritePos": [
-        4,
-        0
+        14,
+        1
       ],
-      "color": "#ddc7b0",
+      "color": "#979395",
       "styles": [
         "ink_wash",
         "geometric_light",
@@ -155,10 +795,10 @@
     "2026-10": {
       "index": 45,
       "spritePos": [
-        5,
-        0
+        15,
+        1
       ],
-      "color": "#e1c4af",
+      "color": "#bab9b7",
       "styles": [
         "ink_wash",
         "geometric_light",
