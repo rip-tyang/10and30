@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T17:59:50Z",
+  "grid": {
+    "columns": 30,
+    "rows": 30,
+    "startMonth": "2023-01",
+    "allowBonusRows": true
+  },
+  "defaultStyle": "colorfield",
+  "styles": [
+    {
+      "id": "colorfield",
+      "track": "abstract",
+      "label": "Color-Field Wash",
+      "description": "Translucent pigment veils on raw canvas",
+      "sprite": "sprites/colorfield.webp?v=7195313f",
+      "tileSize": 128,
+      "spriteCols": 30,
+      "spriteRows": 1
+    },
+    {
+      "id": "ink_wash",
+      "track": "abstract",
+      "label": "Sumi Ink Wash",
+      "description": "Diluted ink and mineral wash on washi paper",
+      "sprite": "sprites/ink_wash.webp?v=8ee03f6e",
+      "tileSize": 128,
+      "spriteCols": 30,
+      "spriteRows": 1
+    },
+    {
+      "id": "geometric_light",
+      "track": "abstract",
+      "label": "Geometric Light",
+      "description": "Softly diffused nested light planes",
+      "sprite": "sprites/geometric_light.webp?v=62ed86ee",
+      "tileSize": 128,
+      "spriteCols": 30,
+      "spriteRows": 1
+    },
+    {
+      "id": "risograph",
+      "track": "narrative",
+      "label": "Risograph Print",
+      "description": "Limited-ink halftone graphic print",
+      "sprite": "sprites/risograph.webp?v=cb3c691b",
+      "tileSize": 128,
+      "spriteCols": 30,
+      "spriteRows": 1
+    },
+    {
+      "id": "woodblock",
+      "track": "narrative",
+      "label": "Shin-Hanga Woodblock",
+      "description": "Sumi ink outlines with soft atmospheric gradients",
+      "sprite": "sprites/woodblock.webp?v=8951c305",
+      "tileSize": 128,
+      "spriteCols": 30,
+      "spriteRows": 1
+    },
+    {
+      "id": "stained_glass",
+      "track": "narrative",
+      "label": "Stained Glass",
+      "description": "Jewel-toned glass panels with dark leading",
+      "sprite": "sprites/stained_glass.webp?v=4818a5c7",
+      "tileSize": 128,
+      "spriteCols": 30,
+      "spriteRows": 1
+    }
+  ],
+  "eras": [],
+  "months": {
+    "2026-06": {
+      "index": 41,
+      "spritePos": [
+        0,
+        0
+      ],
+      "color": "#828e69",
+      "styles": [
+        "colorfield",
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "woodblock",
+        "stained_glass"
+      ]
+    },
+    "2026-07": {
+      "index": 42,
+      "spritePos": [
+        1,
+        0
+      ],
+      "color": "#394450",
+      "styles": [
+        "colorfield",
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "woodblock",
+        "stained_glass"
+      ]
+    },
+    "2026-08": {
+      "index": 43,
+      "spritePos": [
+        2,
+        0
+      ],
+      "color": "#cb9c73",
+      "styles": [
+        "colorfield",
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "woodblock",
+        "stained_glass"
+      ]
+    },
+    "2026-09": {
+      "index": 44,
+      "spritePos": [
+        3,
+        0
+      ],
+      "color": "#ce924f",
+      "styles": [
+        "colorfield",
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "woodblock",
+        "stained_glass"
+      ]
+    },
+    "2026-10": {
+      "index": 45,
+      "spritePos": [
+        4,
+        0
+      ],
+      "color": "#dba563",
+      "styles": [
+        "colorfield",
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "woodblock",
+        "stained_glass"
+      ]
+    }
+  }
+}

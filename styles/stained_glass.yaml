@@ -1,0 +1,22 @@
+id: stained_glass
+track: narrative
+label: "Stained Glass"
+display_name: "Stained Glass Mosaic"
+description: "Jewel-toned glass panels with dark leading"
+version: 1
+crop_margin: 0.0
+
+medium_anchor: >
+  Artisanal backlit stained glass mosaic window. Translucent jewel-toned cathedral
+  glass panels with subtle seeded glass texture and luminous depth, separated by
+  clean dark charcoal lead came lines.
+
+composition_rules: >
+  Full-bleed edge-to-edge 1:1 square composition with glass and leading extending
+  all the way to every edge (no outer wooden or stone window frame). Bold,
+  simplified symbolic forms composed into one unified scene so tiles read cleanly
+  at 28px and interlock into a luminous 30x30 mosaic.
+
+negative_constraints: >
+  Zero text, zero letters, zero numbers, zero identifiable faces, zero realistic
+  portraits, zero split comic panels, zero outer frames or margins, zero watermarks.

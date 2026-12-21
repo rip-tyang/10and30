@@ -1,0 +1,24 @@
+id: colorfield
+track: abstract
+label: "Color-Field Wash"
+display_name: "Atmospheric Color-Field Wash"
+description: "Translucent pigment veils on raw canvas"
+version: 1
+crop_margin: 0.0
+
+medium_anchor: >
+  Fine-art color-field painting inspired by Mark Rothko and Helen Frankenthaler.
+  Soft, translucent layers of oil and watercolor pigment bleeding gently into
+  unprimed fine raw linen canvas. Luminous atmospheric veils with organic feathered
+  edges and subtle pigment granulation.
+
+composition_rules: >
+  Full-bleed edge-to-edge 1:1 square composition with no borders, frames, or margins.
+  Two to three broad horizontal or gently drifting chromatic zones that breathe into
+  one another. Clear tonal contrast so the tile reads cleanly at 28px thumbnail scale
+  and rewards close inspection at 1024px.
+
+negative_constraints: >
+  Strictly non-representational abstract art. Zero recognizable objects, zero
+  landscapes, zero horizons, zero buildings, zero figures, zero faces, zero symbols,
+  zero text, zero letters, zero numbers, zero signatures, zero frames or borders.

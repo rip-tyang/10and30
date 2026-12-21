@@ -1,0 +1,23 @@
+id: woodblock
+track: narrative
+label: "Shin-Hanga Woodblock"
+display_name: "Japanese Shin-Hanga Woodblock"
+description: "Sumi ink outlines with soft atmospheric gradients"
+version: 1
+crop_margin: 0.0
+
+medium_anchor: >
+  Japanese Shin-Hanga woodblock print in the quiet atmospheric tradition of Hasui
+  Kawase. Crisp dark sumi ink key-block outlines paired with soft hand-rubbed
+  bokashi atmospheric color gradients and subtle woodgrain texture on warm archival
+  mulberry paper.
+
+composition_rules: >
+  Full-bleed edge-to-edge 1:1 square composition with no outer frame, border, or
+  cartouche. One unified contemplative scene with poetic lighting, calm depth,
+  and clear silhouettes legible at both 28px grid scale and 1024px lightbox scale.
+
+negative_constraints: >
+  Zero calligraphy, zero kanji, zero hiragana, zero artist seals or red stamps,
+  zero text, zero letters, zero identifiable faces, zero split panels or collages,
+  zero borders or frames.

@@ -1,0 +1,23 @@
+id: geometric_light
+track: abstract
+label: "Geometric Light"
+display_name: "Minimalist Geometric Light Study"
+description: "Softly diffused nested light planes"
+version: 1
+crop_margin: 0.0
+
+medium_anchor: >
+  Minimalist perceptual light study inspired by James Turrell and Josef Albers.
+  Softly diffused nested translucent rectangles and quiet architectural light planes
+  rendered with ultra-fine matte archival grain and subtle chromatic resonance.
+
+composition_rules: >
+  Full-bleed edge-to-edge 1:1 square composition with no outer frame or margin.
+  Clean nested geometric planes with softly glowing transitions and luminous inner
+  depth. Crisp chromatic separation so adjacent tiles form a cohesive 30x30 grid
+  at 28px scale.
+
+negative_constraints: >
+  Strictly non-representational geometric light study. Zero recognizable objects,
+  zero rooms, zero furniture, zero people, zero faces, zero landscapes, zero text,
+  zero letters, zero numbers, zero hard black borders, zero watermarks.

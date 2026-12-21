@@ -1,0 +1,23 @@
+id: risograph
+track: narrative
+label: "Risograph Print"
+display_name: "Risograph Print"
+description: "Limited-ink halftone graphic print"
+version: 1
+crop_margin: 0.04
+
+medium_anchor: >
+  Contemporary fine-art Risograph print using a restrained 4-ink soy pigment
+  palette with subtle halftone grain, slight organic ink overprint misregistration,
+  and bold simplified graphic silhouettes on warm archival matte stock.
+
+composition_rules: >
+  Full-bleed edge-to-edge 1:1 square illustration (artwork extending all the way
+  to the edges, no decorative border). One cohesive, serene symbolic scene weaving
+  the motifs naturally together with strong foreground-background contrast so it
+  reads clearly at 28px thumbnail size and looks crisp at 1024px.
+
+negative_constraints: >
+  Zero readable text, zero letters, zero numbers, zero signage, zero book titles,
+  zero logos, zero identifiable real faces, zero split panels or collages, zero
+  clutter, zero watermarks.

@@ -1,0 +1,501 @@
+(() => {
+  "use strict";
+
+  const PURE_COLOR_ID = "__pure_color__";
+
+  const state = {
+    manifest: null,
+    activeStyle: null,
+    compiledMonths: [],
+    lightboxMonth: null,
+    lightboxStyle: null,
+  };
+
+  const els = {
+    heroCanvas: document.getElementById("hero-canvas"),
+    grid: document.getElementById("life-grid"),
+    switcher: document.getElementById("style-switcher"),
+    stats: document.getElementById("grid-stats"),
+    styleDesc: document.getElementById("active-style-desc"),
+    tooltip: document.getElementById("tooltip"),
+    tooltipMonth: document.getElementById("tooltip-month"),
+    tooltipSub: document.getElementById("tooltip-sub"),
+    dialog: document.getElementById("lightbox"),
+    lbTitle: document.getElementById("lightbox-title"),
+    lbMeta: document.getElementById("lightbox-meta"),
+    lbFrame: document.getElementById("lightbox-frame"),
+    lbImg: document.getElementById("lightbox-img"),
+    lbStyles: document.getElementById("lightbox-styles"),
+    lbPrev: document.getElementById("lb-prev"),
+    lbNext: document.getElementById("lb-next"),
+  };
+
+  function parseYM(ym) {
+    const [y, m] = ym.split("-").map(Number);
+    return { y, m };
+  }
+
+  function addMonths(startYM, offset) {
+    const { y, m } = parseYM(startYM);
+    const total = y * 12 + (m - 1) + offset;
+    const ny = Math.floor(total / 12);
+    const nm = (total % 12) + 1;
+    return `${ny}-${String(nm).padStart(2, "0")}`;
+  }
+
+  function ymToInt(ym) {
+    const { y, m } = parseYM(ym);
+    return y * 12 + (m - 1);
+  }
+
+  function currentYM() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  }
+
+  function formatElapsed(offset) {
+    const years = Math.floor(offset / 12);
+    const months = offset % 12;
+    if (years === 0) return `Month ${months + 1}`;
+    return `${years}y ${months}m`;
+  }
+
+  function findEra(ym, eras) {
+    if (!eras || !eras.length) return null;
+    const target = ymToInt(ym);
+    for (const era of eras) {
+      if (target >= ymToInt(era.from) && target <= ymToInt(era.to)) {
+        return era;
+      }
+    }
+    return null;
+  }
+
+  function getStyleById(id) {
+    return state.manifest.styles.find((s) => s.id === id) || null;
+  }
+
+  function spriteBgPosition(pos, cols, rows) {
+    const [col, row] = pos;
+    const xPct = cols > 1 ? (col / (cols - 1)) * 100 : 0;
+    const yPct = rows > 1 ? (row / (rows - 1)) * 100 : 0;
+    return `${xPct.toFixed(4)}% ${yPct.toFixed(4)}%`;
+  }
+
+  /* =========================================================================
+     Zen Hero Visualization: Quiet 30x30 breathing miniature grid
+     Echoes compiled months' real colors + a slow meditative pulse.
+     ========================================================================= */
+  function startHeroVisual() {
+    const canvas = els.heroCanvas;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssSize = 270;
+    canvas.width = cssSize * dpr;
+    canvas.height = cssSize * dpr;
+    ctx.scale(dpr, dpr);
+
+    const cols = 30;
+    const rows = 30;
+    const pad = 12;
+    const step = (cssSize - pad * 2) / cols;
+    const dotSize = Math.max(2.2, step * 0.42);
+
+    const months = state.manifest.months || {};
+    const compiledByIdx = new Map();
+    for (const entry of Object.values(months)) {
+      compiledByIdx.set(entry.index, entry.color || "#8b7e6a");
+    }
+
+    const startMonth = state.manifest.grid.startMonth;
+    const nowInt = ymToInt(currentYM());
+    const startInt = ymToInt(startMonth);
+    const elapsedCount = Math.max(0, Math.min(cols * rows, nowInt - startInt + 1));
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+
+    let rafId = null;
+
+    function draw(timeMs) {
+      const isDark = darkMQ.matches;
+      const t = reducedMotion ? 0 : timeMs * 0.00055;
+      ctx.clearRect(0, 0, cssSize, cssSize);
+
+      const cx = (cols - 1) / 2;
+      const cy = (rows - 1) / 2;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          const x = pad + c * step + (step - dotSize) / 2;
+          const y = pad + r * step + (step - dotSize) / 2;
+
+          const dist = Math.hypot(c - cx, r - cy);
+          const wave = Math.sin(t - dist * 0.24) * 0.5 + 0.5;
+
+          const compiledColor = compiledByIdx.get(idx);
+          if (compiledColor) {
+            ctx.globalAlpha = 0.72 + wave * 0.28;
+            ctx.fillStyle = compiledColor;
+            ctx.fillRect(x - 0.8, y - 0.8, dotSize + 1.6, dotSize + 1.6);
+          } else if (idx < elapsedCount) {
+            ctx.globalAlpha = (isDark ? 0.28 : 0.24) + wave * 0.12;
+            ctx.fillStyle = isDark ? "#e8e6df" : "#202124";
+            ctx.fillRect(x, y, dotSize, dotSize);
+          } else {
+            ctx.globalAlpha = (isDark ? 0.07 : 0.08) + wave * 0.05;
+            ctx.fillStyle = isDark ? "#e8e6df" : "#202124";
+            ctx.fillRect(x, y, dotSize, dotSize);
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      if (!reducedMotion) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    }
+
+    darkMQ.addEventListener("change", () => {
+      if (reducedMotion) draw(0);
+    });
+
+    if (reducedMotion) {
+      draw(0);
+    } else {
+      // Pause animation when hero scrolls offscreen to save CPU/battery
+      const io = new IntersectionObserver((entries) => {
+        const visible = entries[0]?.isIntersecting;
+        if (visible && rafId === null) {
+          rafId = window.requestAnimationFrame(draw);
+        } else if (!visible && rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      });
+      io.observe(canvas);
+    }
+  }
+
+  function buildGroupedButtons(container, onSelect, activeId, includePureColor, allowedStyles) {
+    container.innerHTML = "";
+    const groups = [
+      { label: "Abstract", items: state.manifest.styles.filter((s) => s.track === "abstract") },
+      { label: "Illustrative", items: state.manifest.styles.filter((s) => s.track === "narrative") },
+    ];
+    if (includePureColor) {
+      groups.push({
+        label: "Color",
+        items: [{ id: PURE_COLOR_ID, label: "Pure Color", description: "Dominant hex palette per month" }],
+      });
+    }
+
+    for (const group of groups) {
+      const items = allowedStyles
+        ? group.items.filter((s) => allowedStyles.includes(s.id))
+        : group.items;
+      if (!items.length) continue;
+
+      const wrap = document.createElement("div");
+      wrap.className = "style-group";
+
+      const heading = document.createElement("span");
+      heading.className = "style-group-label";
+      heading.textContent = group.label;
+      wrap.appendChild(heading);
+
+      for (const st of items) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "style-pill";
+        btn.dataset.styleId = st.id;
+        btn.textContent = st.label;
+        btn.setAttribute("aria-pressed", String(st.id === activeId));
+        btn.addEventListener("click", () => onSelect(st.id));
+        wrap.appendChild(btn);
+      }
+
+      container.appendChild(wrap);
+    }
+  }
+
+  function updateStyleDescription() {
+    if (state.activeStyle === PURE_COLOR_ID) {
+      els.styleDesc.textContent = "Dominant palette extracted from each month";
+      return;
+    }
+    const st = getStyleById(state.activeStyle);
+    els.styleDesc.textContent = st ? st.description : "";
+  }
+
+  function applyGlobalStyleToGrid(styleId) {
+    const isPure = styleId === PURE_COLOR_ID;
+    const st = isPure ? null : getStyleById(styleId);
+    const months = state.manifest.months || {};
+
+    const cells = els.grid.querySelectorAll(".cell.is-compiled");
+    for (const cell of cells) {
+      const ym = cell.dataset.month;
+      const entry = months[ym];
+      if (!entry) continue;
+
+      cell.style.backgroundColor = entry.color || "";
+
+      if (isPure || !st || !entry.styles.includes(st.id)) {
+        cell.style.backgroundImage = "none";
+        cell.style.backgroundSize = "";
+        cell.style.backgroundPosition = "";
+      } else {
+        const cols = st.spriteCols || 30;
+        const rows = st.spriteRows || 1;
+        cell.style.backgroundImage = `url("${st.sprite}")`;
+        cell.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+        cell.style.backgroundPosition = spriteBgPosition(entry.spritePos, cols, rows);
+      }
+    }
+  }
+
+  function setGlobalStyle(styleId, animate = true) {
+    if (state.activeStyle === styleId) return;
+    state.activeStyle = styleId;
+
+    for (const btn of els.switcher.querySelectorAll(".style-pill")) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.styleId === styleId));
+    }
+    updateStyleDescription();
+
+    if (animate) {
+      els.grid.classList.add("is-fading");
+      window.setTimeout(() => {
+        applyGlobalStyleToGrid(styleId);
+        els.grid.classList.remove("is-fading");
+      }, 140);
+    } else {
+      applyGlobalStyleToGrid(styleId);
+    }
+  }
+
+  function showTooltip(cell, clientX, clientY) {
+    const ym = cell.dataset.month;
+    const offset = Number(cell.dataset.index);
+    const era = cell.dataset.era;
+    const compiled = cell.classList.contains("is-compiled");
+
+    els.tooltipMonth.textContent = ym;
+    const parts = [formatElapsed(offset)];
+    if (era) parts.push(era);
+    if (compiled) parts.push("Open");
+    els.tooltipSub.textContent = parts.join(" · ");
+
+    els.tooltip.hidden = false;
+    const pad = 14;
+    const rect = els.tooltip.getBoundingClientRect();
+    let x = clientX + pad;
+    let y = clientY + pad;
+    if (x + rect.width > window.innerWidth - 8) x = clientX - rect.width - pad;
+    if (y + rect.height > window.innerHeight - 8) y = clientY - rect.height - pad;
+    els.tooltip.style.left = `${Math.max(8, x)}px`;
+    els.tooltip.style.top = `${Math.max(8, y)}px`;
+  }
+
+  function hideTooltip() {
+    els.tooltip.hidden = true;
+  }
+
+  function renderGrid() {
+    const { grid, eras, months } = state.manifest;
+    const cols = grid.columns || 30;
+    const baseRows = grid.rows || 30;
+    const startMonth = grid.startMonth;
+    const nowInt = ymToInt(currentYM());
+
+    let maxIndex = cols * baseRows - 1;
+    if (grid.allowBonusRows) {
+      for (const entry of Object.values(months || {})) {
+        if (entry.index > maxIndex) {
+          maxIndex = entry.index;
+        }
+      }
+    }
+    const totalRows = Math.ceil((maxIndex + 1) / cols);
+    const totalCells = totalRows * cols;
+
+    els.grid.style.setProperty("--cols", String(cols));
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < totalCells; i++) {
+      const ym = addMonths(startMonth, i);
+      const entry = months[ym];
+      const era = findEra(ym, eras);
+      const isPast = ymToInt(ym) <= nowInt;
+
+      const el = document.createElement(entry ? "button" : "div");
+      if (entry) el.type = "button";
+      el.className = "cell";
+      el.dataset.month = ym;
+      el.dataset.index = String(i);
+      if (era) el.dataset.era = era.label;
+
+      if (entry) {
+        el.classList.add("is-compiled");
+        el.setAttribute("aria-label", `${ym} (${formatElapsed(i)}) — open artwork`);
+        el.addEventListener("click", () => openLightbox(ym));
+      } else if (era && isPast) {
+        el.classList.add("is-era");
+        el.style.setProperty("--era-color", era.color || "#d8dce3");
+      } else if (isPast) {
+        el.classList.add("is-past");
+      }
+
+      el.addEventListener("pointerenter", (e) => showTooltip(el, e.clientX, e.clientY));
+      el.addEventListener("pointermove", (e) => showTooltip(el, e.clientX, e.clientY));
+      el.addEventListener("pointerleave", hideTooltip);
+      if (entry) {
+        el.addEventListener("focus", () => {
+          const r = el.getBoundingClientRect();
+          showTooltip(el, r.right, r.bottom);
+        });
+        el.addEventListener("blur", hideTooltip);
+      }
+
+      frag.appendChild(el);
+    }
+
+    els.grid.innerHTML = "";
+    els.grid.appendChild(frag);
+
+    const compiledCount = state.compiledMonths.length;
+    els.stats.textContent = `${compiledCount} of ${totalCells} months distilled · since ${startMonth}`;
+  }
+
+  function updateLightboxContent() {
+    const ym = state.lightboxMonth;
+    const entry = state.manifest.months[ym];
+    if (!entry) return;
+
+    if (!entry.styles.includes(state.lightboxStyle)) {
+      state.lightboxStyle = entry.styles[0];
+    }
+    const styleObj = getStyleById(state.lightboxStyle);
+    const era = findEra(ym, state.manifest.eras);
+
+    els.lbTitle.textContent = ym;
+    const metaParts = [formatElapsed(entry.index)];
+    if (era) metaParts.push(era.label);
+    if (styleObj) metaParts.push(styleObj.label);
+    els.lbMeta.textContent = metaParts.join(" · ");
+
+    els.lbFrame.style.backgroundColor = entry.color || "";
+    els.lbImg.classList.add("is-loading");
+    els.lbImg.alt = `${ym} — ${styleObj ? styleObj.label : state.lightboxStyle}`;
+    els.lbImg.src = `tiles/${state.lightboxStyle}/${ym}.webp`;
+
+    const pos = state.compiledMonths.indexOf(ym);
+    els.lbPrev.disabled = pos <= 0;
+    els.lbNext.disabled = pos < 0 || pos >= state.compiledMonths.length - 1;
+
+    buildGroupedButtons(
+      els.lbStyles,
+      (sid) => {
+        state.lightboxStyle = sid;
+        updateLightboxContent();
+      },
+      state.lightboxStyle,
+      false,
+      entry.styles
+    );
+  }
+
+  function openLightbox(ym) {
+    hideTooltip();
+    state.lightboxMonth = ym;
+    const entry = state.manifest.months[ym];
+    const preferred =
+      state.activeStyle !== PURE_COLOR_ID && entry.styles.includes(state.activeStyle)
+        ? state.activeStyle
+        : entry.styles[0];
+    state.lightboxStyle = preferred;
+    updateLightboxContent();
+    if (!els.dialog.open) {
+      els.dialog.showModal();
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (!els.dialog.open || !state.lightboxMonth) return;
+    const pos = state.compiledMonths.indexOf(state.lightboxMonth);
+    const nextPos = pos + delta;
+    if (nextPos >= 0 && nextPos < state.compiledMonths.length) {
+      state.lightboxMonth = state.compiledMonths[nextPos];
+      updateLightboxContent();
+    }
+  }
+
+  function setupDialogControls() {
+    els.lbImg.addEventListener("load", () => els.lbImg.classList.remove("is-loading"));
+    els.lbPrev.addEventListener("click", () => stepLightbox(-1));
+    els.lbNext.addEventListener("click", () => stepLightbox(1));
+
+    els.dialog.addEventListener("close", () => {
+      els.dialog.returnValue = "";
+    });
+
+    // Fallback for browsers without <dialog closedby="any"> (e.g. Safari)
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = els.dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      els.dialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = outside(e);
+      });
+      els.dialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e)) els.dialog.close();
+      });
+    }
+
+    // Keyboard shortcuts when lightbox is open (Esc is handled natively by <dialog>)
+    document.addEventListener("keydown", (e) => {
+      if (!els.dialog.open) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepLightbox(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepLightbox(1);
+      } else if (e.key >= "1" && e.key <= "9") {
+        const idx = Number(e.key) - 1;
+        const st = state.manifest.styles[idx];
+        const entry = state.manifest.months[state.lightboxMonth];
+        if (st && entry && entry.styles.includes(st.id)) {
+          state.lightboxStyle = st.id;
+          updateLightboxContent();
+        }
+      }
+    });
+  }
+
+  async function init() {
+    setupDialogControls();
+    const res = await fetch("manifest.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`Failed to load manifest.json (${res.status})`);
+    state.manifest = await res.json();
+    state.compiledMonths = Object.keys(state.manifest.months || {}).sort();
+
+    const defaultStyle = state.manifest.defaultStyle || state.manifest.styles[0]?.id || PURE_COLOR_ID;
+    buildGroupedButtons(els.switcher, (sid) => setGlobalStyle(sid, true), defaultStyle, true, null);
+    renderGrid();
+    setGlobalStyle(defaultStyle, false);
+    startHeroVisual();
+  }
+
+  init().catch((err) => {
+    console.error(err);
+    els.stats.textContent = "Failed to load manifest.json";
+  });
+})();

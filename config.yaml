@@ -1,0 +1,31 @@
+# 10and30.xyz — Public-safe configuration
+# Never put private file paths, API keys, or raw notes in this file.
+
+grid:
+  columns: 30
+  rows: 30
+  start_month: "2023-01"
+  allow_bonus_rows: true
+
+default_style: "colorfield"
+
+extraction:
+  mode: "heading"          # "heading" | "folder" | "frontmatter"
+  heading: "10 and 30"     # Matched case-insensitively at heading_level
+  heading_level: 2
+  max_items: 10
+
+models:
+  provider: "gemini"
+  llm_model: "gemini-3.5-flash-lite"
+  image_model: "gemini-3.1-flash-image"
+  candidates_per_style: 2
+
+# Optional broad life chapters to pre-fill earlier uncompiled months.
+# Example:
+# eras:
+#   - label: "Early Years"
+#     from: "1995-01"
+#     to: "2012-12"
+#     color: "#d8dce3"
+eras: []

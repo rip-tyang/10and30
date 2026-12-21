@@ -1,0 +1,24 @@
+id: ink_wash
+track: abstract
+label: "Sumi Ink Wash"
+display_name: "Sumi Ink & Mineral Wash"
+description: "Diluted ink and mineral wash on washi paper"
+version: 1
+crop_margin: 0.0
+
+medium_anchor: >
+  Minimalist East Asian sumi ink and mineral pigment wash on textured handmade
+  washi paper. Diluted indigo, charcoal, and slate ink clouds drifting softly
+  across absorbent paper fibers, accented by delicate mineral pigment veils and
+  a restrained hint of fine gold-dust shimmer.
+
+composition_rules: >
+  Full-bleed edge-to-edge 1:1 square composition with no borders or frames.
+  Generous negative space balanced against flowing organic ink blooms and subtle
+  wet-on-wet atmospheric gradients. Strong value contrast so the form reads clearly
+  at small 28px grid scale.
+
+negative_constraints: >
+  Strictly non-representational abstract wash. Zero recognizable objects, zero
+  mountains, zero trees, zero landscapes, zero calligraphy characters, zero seals,
+  zero stamps, zero figures, zero faces, zero text, zero letters, zero borders.
