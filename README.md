@@ -66,6 +66,19 @@ Open the local gitignored `review.html` in your browser, click your preferred ca
 # Open http://127.0.0.1:8765/
 ```
 
+### 7. Daily Automatic Monthly Updates (macOS `launchd`)
+
+Runs locally at `09:00` every day (or on wake if asleep), checks the **previous calendar month**, skips with zero API calls if already live-compiled or if notes aren't written yet, and sends a macOS Notification Center alert on completion or any LLM/billing/push failure:
+
+```bash
+# Dry-run check & test macOS notification
+.venv/bin/python pipeline/auto_update.py --dry-run
+.venv/bin/python pipeline/auto_update.py --test-notify
+
+# Install daily launchd job (uninstall / status / run-now also supported)
+bash pipeline/install_schedule.sh install
+```
+
 ## Deploying to GitHub Pages (`10and30.xyz`)
 
 `.github/workflows/deploy-pages.yml` automatically deploys `dist/` to GitHub Pages on push to `tyg/new` or `main`.
