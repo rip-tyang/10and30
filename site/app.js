@@ -137,12 +137,13 @@
     let height = 0;
     let dpr = 1;
 
-    // Seed whimsical floating cells in world-grid coordinates so they glide smoothly without wrap jumps
+    // Seed whimsical floating cells on exact integer grid indices so each square stays
+    // permanently locked to its grid cell with zero rounding or boundary jumps.
     const floaters = Array.from({ length: 24 }, (_, i) => ({
-      wx: ((i * 197 + 43) % 1600),
-      wy: ((i * 251 + 79) % 1200),
+      col: (i * 7 + 3) % 48,
+      row: (i * 11 + 5) % 32,
       phase: i * 0.93,
-      speed: 0.28 + (i % 7) * 0.06,
+      speed: 0.24 + (i % 7) * 0.05,
       color: zenTints[i % zenTints.length],
     }));
 
@@ -168,18 +169,15 @@
       const ox = ((driftX % cellSize) + cellSize) % cellSize;
       const oy = ((driftY % cellSize) + cellSize) % cellSize;
 
-      // 1. Soft breathing tinted squares locked to the drifting grid (sub-pixel smooth)
+      // 1. Soft breathing tinted squares permanently aligned to the drifting grid
       const wrapW = Math.ceil(width / cellSize + 3) * cellSize;
       const wrapH = Math.ceil(height / cellSize + 3) * cellSize;
 
       for (const fl of floaters) {
         const pulse = Math.sin(t * fl.speed + fl.phase) * 0.5 + 0.5;
-        const alpha = 0.02 + Math.pow(pulse, 2.2) * 0.085;
-        const rawX = (((fl.wx + driftX) % wrapW) + wrapW) % wrapW - cellSize;
-        const rawY = (((fl.wy + driftY) % wrapH) + wrapH) % wrapH - cellSize;
-        // Snap square to the nearest grid cell relative to (ox, oy) cleanly
-        const cellX = Math.floor((rawX - ox) / cellSize) * cellSize + ox + 2;
-        const cellY = Math.floor((rawY - oy) / cellSize) * cellSize + oy + 2;
+        const alpha = 0.015 + Math.pow(pulse, 2.2) * 0.075;
+        const cellX = (((fl.col * cellSize + driftX) % wrapW) + wrapW) % wrapW - cellSize + 2;
+        const cellY = (((fl.row * cellSize + driftY) % wrapH) + wrapH) % wrapH - cellSize + 2;
         const [r, g, b] = fl.color;
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
         ctx.fillRect(cellX, cellY, cellSize - 4, cellSize - 4);
