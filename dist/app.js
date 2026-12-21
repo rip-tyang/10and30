@@ -12,6 +12,7 @@
   };
 
   const els = {
+    bgCanvas: document.getElementById("bg-canvas"),
     heroCanvas: document.getElementById("hero-canvas"),
     grid: document.getElementById("life-grid"),
     switcher: document.getElementById("style-switcher"),
@@ -82,9 +83,150 @@
     return `${xPct.toFixed(4)}% ${yPct.toFixed(4)}%`;
   }
 
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function mixRgb(c1, c2, t) {
+    return [
+      Math.round(lerp(c1[0], c2[0], t)),
+      Math.round(lerp(c1[1], c2[1], t)),
+      Math.round(lerp(c1[2], c2[2], t)),
+    ];
+  }
+
+  function hexToRgb(hex) {
+    const clean = (hex || "").replace("#", "");
+    if (clean.length !== 6) return [124, 146, 158];
+    return [
+      parseInt(clean.slice(0, 2), 16),
+      parseInt(clean.slice(2, 4), 16),
+      parseInt(clean.slice(4, 6), 16),
+    ];
+  }
+
   /* =========================================================================
-     Zen Hero Visualization: Quiet 30x30 breathing miniature grid
-     Echoes compiled months' real colors + a slow meditative pulse.
+     Whimsical Constantly-Moving Zen Grid Background
+     Gentle swaying infinite grid + soft floating memory-squares drifting in
+     harmonic waves across the viewport.
+     ========================================================================= */
+  function startBackgroundGrid() {
+    const canvas = els.bgCanvas;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const months = state.manifest?.months || {};
+    const compiledColors = Object.values(months)
+      .map((m) => m.color)
+      .filter(Boolean)
+      .map(hexToRgb);
+
+    const zenTints = [
+      [126, 150, 166], // mineral mist blue
+      [152, 168, 148], // soft sage
+      [212, 174, 124], // warm amber sand
+      [188, 144, 128], // muted terracotta
+      [148, 142, 168], // twilight lavender
+      ...compiledColors,
+    ];
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cellSize = 40;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    // Seed whimsical floating cells that drift with the grid and breathe in/out
+    const floaters = Array.from({ length: 28 }, (_, i) => ({
+      gx: (i * 17 + 5) % 41,
+      gy: (i * 23 + 11) % 31,
+      phase: i * 0.93,
+      speed: 0.35 + (i % 7) * 0.08,
+      color: zenTints[i % zenTints.length],
+    }));
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    function draw(timeMs) {
+      const t = reducedMotion ? 0 : timeMs * 0.001;
+      ctx.clearRect(0, 0, width, height);
+
+      // Gentle whimsical drift: steady slow diagonal glide + subtle organic sway
+      const driftX = t * 5.2 + Math.sin(t * 0.28) * 14;
+      const driftY = t * 3.6 + Math.cos(t * 0.22) * 10;
+      const ox = ((driftX % cellSize) + cellSize) % cellSize;
+      const oy = ((driftY % cellSize) + cellSize) % cellSize;
+
+      // 1. Soft breathing tinted squares locked to the drifting grid
+      const colsVis = Math.ceil(width / cellSize) + 2;
+      const rowsVis = Math.ceil(height / cellSize) + 2;
+      const baseCol = Math.floor(driftX / cellSize);
+      const baseRow = Math.floor(driftY / cellSize);
+
+      for (const fl of floaters) {
+        const pulse = Math.sin(t * fl.speed + fl.phase) * 0.5 + 0.5;
+        const alpha = 0.025 + Math.pow(pulse, 2.2) * 0.11;
+        // Wrap floater smoothly inside visible viewport grid
+        const localC = (((fl.gx + baseCol) % colsVis) + colsVis) % colsVis - 1;
+        const localR = (((fl.gy + baseRow) % rowsVis) + rowsVis) % rowsVis - 1;
+        const x = localC * cellSize + ox + 2;
+        const y = localR * cellSize + oy + 2;
+        const [r, g, b] = fl.color;
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+        ctx.fillRect(x, y, cellSize - 4, cellSize - 4);
+      }
+
+      // 2. Hairline Zen grid lines with subtle breathing opacity
+      const lineAlpha = 0.042 + Math.sin(t * 0.45) * 0.01;
+      ctx.strokeStyle = `rgba(44, 45, 48, ${lineAlpha.toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = ox; x <= width; x += cellSize) {
+        const px = Math.round(x) + 0.5;
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, height);
+      }
+      for (let y = oy; y <= height; y += cellSize) {
+        const py = Math.round(y) + 0.5;
+        ctx.moveTo(0, py);
+        ctx.lineTo(width, py);
+      }
+      ctx.stroke();
+
+      // 3. Tiny glowing intersection sparkles riding a slow diagonal breeze
+      const dotAlpha = 0.075 + Math.cos(t * 0.6) * 0.02;
+      ctx.fillStyle = `rgba(44, 45, 48, ${dotAlpha.toFixed(3)})`;
+      for (let x = ox; x <= width; x += cellSize * 3) {
+        for (let y = oy; y <= height; y += cellSize * 3) {
+          ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
+        }
+      }
+
+      if (!reducedMotion) {
+        window.requestAnimationFrame(draw);
+      }
+    }
+
+    if (reducedMotion) {
+      draw(0);
+    } else {
+      window.requestAnimationFrame(draw);
+    }
+  }
+
+  /* =========================================================================
+     Zen Hero Visualization: Luminous 30x30 gradient-colored breathing grid
      ========================================================================= */
   function startHeroVisual() {
     const canvas = els.heroCanvas;
@@ -93,21 +235,21 @@
     if (!ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cssSize = 270;
+    const cssSize = 262;
     canvas.width = cssSize * dpr;
     canvas.height = cssSize * dpr;
     ctx.scale(dpr, dpr);
 
     const cols = 30;
     const rows = 30;
-    const pad = 12;
+    const pad = 6;
     const step = (cssSize - pad * 2) / cols;
-    const dotSize = Math.max(2.2, step * 0.42);
+    const dotSize = Math.max(3.2, step * 0.52);
 
     const months = state.manifest.months || {};
     const compiledByIdx = new Map();
     for (const entry of Object.values(months)) {
-      compiledByIdx.set(entry.index, entry.color || "#8b7e6a");
+      compiledByIdx.set(entry.index, entry.color || "#c28d5b");
     }
 
     const startMonth = state.manifest.grid.startMonth;
@@ -115,12 +257,18 @@
     const startInt = ymToInt(startMonth);
     const elapsedCount = Math.max(0, Math.min(cols * rows, nowInt - startInt + 1));
 
+    // Serene 3-stop Zen mineral gradient across the 30x30 field:
+    // top-left: mineral indigo-slate -> center: calm sage-teal -> bottom-right: warm ochre-terracotta
+    const gradA = [74, 102, 134];
+    const gradB = [108, 146, 138];
+    const gradC = [204, 136, 92];
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let rafId = null;
 
     function draw(timeMs) {
-      const t = reducedMotion ? 0 : timeMs * 0.00055;
+      const t = reducedMotion ? 0 : timeMs * 0.00075;
       ctx.clearRect(0, 0, cssSize, cssSize);
 
       const cx = (cols - 1) / 2;
@@ -133,20 +281,25 @@
           const y = pad + r * step + (step - dotSize) / 2;
 
           const dist = Math.hypot(c - cx, r - cy);
-          const wave = Math.sin(t - dist * 0.24) * 0.5 + 0.5;
+          const wave = Math.sin(t - dist * 0.26) * 0.5 + 0.5;
+
+          // Diagonal gradient position gently shifting with time
+          const gPos = Math.max(0, Math.min(1, (c + r) / (cols + rows - 2) + Math.sin(t * 0.6) * 0.08));
+          const [gr, gg, gb] =
+            gPos < 0.5 ? mixRgb(gradA, gradB, gPos * 2) : mixRgb(gradB, gradC, (gPos - 0.5) * 2);
 
           const compiledColor = compiledByIdx.get(idx);
           if (compiledColor) {
-            ctx.globalAlpha = 0.72 + wave * 0.28;
+            ctx.globalAlpha = 0.85 + wave * 0.15;
             ctx.fillStyle = compiledColor;
-            ctx.fillRect(x - 0.8, y - 0.8, dotSize + 1.6, dotSize + 1.6);
+            ctx.fillRect(x - 0.7, y - 0.7, dotSize + 1.4, dotSize + 1.4);
           } else if (idx < elapsedCount) {
-            ctx.globalAlpha = 0.20 + wave * 0.12;
-            ctx.fillStyle = "#2c2d30";
+            ctx.globalAlpha = 0.55 + wave * 0.30;
+            ctx.fillStyle = `rgb(${gr}, ${gg}, ${gb})`;
             ctx.fillRect(x, y, dotSize, dotSize);
           } else {
-            ctx.globalAlpha = 0.06 + wave * 0.05;
-            ctx.fillStyle = "#2c2d30";
+            ctx.globalAlpha = 0.18 + wave * 0.16;
+            ctx.fillStyle = `rgb(${gr}, ${gg}, ${gb})`;
             ctx.fillRect(x, y, dotSize, dotSize);
           }
         }
@@ -485,6 +638,7 @@
     buildGroupedButtons(els.switcher, (sid) => setGlobalStyle(sid, true), defaultStyle, true, null);
     renderGrid();
     setGlobalStyle(defaultStyle, false);
+    startBackgroundGrid();
     startHeroVisual();
   }
 
