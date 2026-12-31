@@ -16,3 +16,11 @@ __pycache__/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Personal agent settings and local tool caches
+CLAUDE.local.md
+.claude/settings.local.json
+/.codex/
+/.cursor/mcp.json
+.mypy_cache/
+.ruff_cache/

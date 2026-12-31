@@ -1,0 +1,5 @@
+-r requirements.txt
+markdown-it-py==4.4.0
+mypy==2.5.0
+ruff==0.17.8
+types-PyYAML==6.0.12.20261230

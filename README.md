@@ -1,6 +1,8 @@
 # 10and30.xyz
 
-A personal, 100% static 30×30 visual life archive (900 months). Each month distills up to 10 private notes from an external private notes repository into two complementary artwork tracks across 6 styles—while raw notes, intermediate briefs, and image metadata never enter this repository or the deployed site.
+A personal, 100% static 30×30 visual life archive (900 months). Each month distills up to 10 private notes from an external private notes repository into Abstract, Illustrative, and Chronicle artwork—while raw notes, intermediate briefs, and image metadata never enter this repository or the deployed site.
+
+For coding-agent onboarding, start with [AGENTS.md](AGENTS.md).
 
 ## Privacy Guarantees
 
@@ -39,7 +41,7 @@ cp .env.example .env
 # Full incremental compile across all discovered months
 .venv/bin/python pipeline/compile.py
 
-# Offline / pre-billing preview mode (procedural placeholders)
+# Procedural image preview (distillation still needs a current brief or Gemini)
 .venv/bin/python pipeline/compile.py --month 2026-10 --mock
 ```
 
