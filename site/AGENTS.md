@@ -3,6 +3,9 @@
 [index.html](index.html) loads [styles.css](styles.css) and [app.js](app.js).
 The browser contract is the public [manifest](../dist/manifest.json), sprites,
 and tiles produced by the [packer](../pipeline/pack.py).
+[year.html](year.html) loads [year.js](year.js) for the annual collection and
+PNG export. Its optional `year` and `style` query parameters identify a
+collection. Keep the gallery and export on the same year and style filter.
 
 - Edit the source files here and sync changed runtime assets to `dist/` when
   publishing. The packer copies non-hidden files recursively, so it also

@@ -8,6 +8,7 @@ check: lint types test docs-links
 lint:
 	$(PYTHON) -m ruff check pipeline scripts tests
 	$(NODE) --check site/app.js
+	$(NODE) --check site/year.js
 	bash -n pipeline/install_schedule.sh
 	bash -n scripts/doc-staleness.sh
 

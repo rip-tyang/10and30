@@ -34,7 +34,9 @@ committed [dist bundle](../dist/) on pushes to `main` through the
 4. [app.js](../site/app.js) fetches the manifest at startup. It uses a style's
    sprite geometry for grid thumbnails and loads individual WebP tiles in
    the lightbox. The browser uses the manifest's per-month style availability
-   to choose an image or color fallback.
+   to choose an image or color fallback. [year.js](../site/year.js) filters the
+   same manifest by calendar year and style. The gallery links to the full-size
+   tiles and composes those images into a PNG in the browser.
 
 Keep extraction and brief data on the compiler side of the manifest boundary.
 Coordinate changes to the manifest or asset paths between the packer and the
@@ -63,6 +65,7 @@ CLI filters, and the frontend grouping. Preserve style IDs across those layers.
 | Adjust Risograph composition or trim | [risograph.yaml](../styles/risograph.yaml), with [generate.py](../pipeline/generate.py) for prompt assembly and [pack.py](../pipeline/pack.py) for crop behavior |
 | Adjust per-style candidate choice or review sheet | [generate.py](../pipeline/generate.py) for picks, cache, and review markup |
 | Change lightbox keyboard navigation or image sizing | [app.js](../site/app.js) for dialog controls, [styles.css](../site/styles.css) for sizing, [index.html](../site/index.html) for dialog markup and shortcut hints |
+| Change the annual gallery or poster download | [year.html](../site/year.html) for the gallery and controls, [year.js](../site/year.js) for filtering and PNG export, [styles.css](../site/styles.css) for layout |
 | Change month placement, eras, or the default style | [config.yaml](../config.yaml), [pack.py](../pipeline/pack.py) for manifest fields, [app.js](../site/app.js) for rendering |
 | Change the scheduled update time or skip conditions | [install_schedule.sh](../pipeline/install_schedule.sh) for the schedule and installer output, [auto_update.py](../pipeline/auto_update.py) for skip and publish logic, [README.md](../README.md) for the documented schedule and installation command |
 | Change Pages publishing or CI checks | [deploy-pages.yml](../.github/workflows/deploy-pages.yml) for publishing, [check.yml](../.github/workflows/check.yml) and [Makefile](../Makefile) for checks |

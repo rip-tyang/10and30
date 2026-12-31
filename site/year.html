@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A year of artwork from the 10and30 archive, collected as a shareable poster.">
+  <title>Year collection · 10and30</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="year-shell">
+    <header class="year-nav">
+      <a class="year-wordmark" href="./" aria-label="10 and 30 home">10 &amp; 30</a>
+      <a class="year-link" href="./#mosaic"><span aria-hidden="true">&larr;</span> Life mosaic</a>
+    </header>
+
+    <main class="year-main" aria-labelledby="year-title">
+      <header class="year-heading">
+        <p class="year-kicker">Year collection</p>
+        <h1 id="year-title">A year in tiles</h1>
+      </header>
+
+      <div class="year-toolbar">
+        <div class="year-filters">
+          <label class="year-field">Year
+            <select id="collection-year" disabled></select>
+          </label>
+          <label class="year-field">Style
+            <select id="collection-style" disabled></select>
+          </label>
+        </div>
+        <button class="year-download" id="download-poster" type="button" disabled>
+          <span aria-hidden="true">&darr;</span>
+          <span id="download-label">Download poster</span>
+        </button>
+      </div>
+
+      <p class="year-status" id="collection-status" role="status">Loading collection…</p>
+      <p class="year-export-status" id="export-status" role="status"></p>
+      <div class="year-gallery" id="collection-gallery"></div>
+    </main>
+
+    <footer class="year-footer"><a href="./">10and30.xyz</a></footer>
+  </div>
+  <script src="year.js" defer></script>
+</body>
+</html>
