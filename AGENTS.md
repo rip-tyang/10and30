@@ -57,11 +57,8 @@ a pack in a temporary checkout if you lack the complete cache.
 ## Parallel work
 
 - One agent, one worktree, one branch. Never work in the main checkout.
-- Start from the latest remote default branch and refresh from it again before
-  handoff. Confirm the intended base with the task owner if the default branch
-  lacks the project you are assigned. GitHub's `main` is the older Next.js/Amplify
-  project. The Pages archive is on `tyg/new`, so use the latest `origin/tyg/new`
-  for work on this archive when that is the assigned base.
+- Start from the latest remote default branch (`origin/main`) and refresh
+  from it again before handoff.
 - Stay within the paths your task assigns. Coordinate edits to shared files
   before starting them.
 - Do not run `git stash`, `git gc`, or `git worktree prune`. Worktrees share

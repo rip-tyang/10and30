@@ -3,8 +3,9 @@
 10and30.xyz publishes a static artwork grid with one calendar month per cell.
 Local compilation and the deployed browser meet at
 [dist/manifest.json](../dist/manifest.json) and its WebP assets. GitHub Pages
-uploads the committed [dist bundle](../dist/) on pushes to the branches
-configured in the [deploy workflow](../.github/workflows/deploy-pages.yml).
+runs the [archive checks](../.github/workflows/check.yml) and then uploads the
+committed [dist bundle](../dist/) on pushes to `main` through the
+[deploy workflow](../.github/workflows/deploy-pages.yml).
 
 ## Modules and dependencies
 

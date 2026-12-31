@@ -83,7 +83,9 @@ bash pipeline/install_schedule.sh install
 
 ## Deploying to GitHub Pages (`10and30.xyz`)
 
-`.github/workflows/deploy-pages.yml` automatically deploys `dist/` to GitHub Pages on push to `tyg/new` or `main`.
+The [Pages workflow](.github/workflows/deploy-pages.yml) runs `make check` on
+push to `main`, then publishes the checked-in `dist/` bundle. Artwork
+compilation and curation run locally before the bundle is committed.
 
 1. In GitHub → **Settings → Pages**:
    - Set **Source** to **GitHub Actions**.
