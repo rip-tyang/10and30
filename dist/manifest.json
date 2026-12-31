@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T01:46:11Z",
+  "generatedAt": "2026-12-31T21:22:11Z",
   "grid": {
     "columns": 30,
     "rows": 30,
@@ -14,7 +14,7 @@
       "track": "abstract",
       "label": "Sumi Ink Wash",
       "description": "Diluted ink and mineral wash on washi paper",
-      "sprite": "sprites/ink_wash.webp?v=8e35a1e6",
+      "sprite": "sprites/ink_wash.webp?v=f5e5b930",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 2
@@ -24,7 +24,7 @@
       "track": "abstract",
       "label": "Geometric Light",
       "description": "Softly diffused nested light planes",
-      "sprite": "sprites/geometric_light.webp?v=d44a627a",
+      "sprite": "sprites/geometric_light.webp?v=1c868d44",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 2
@@ -34,7 +34,7 @@
       "track": "narrative",
       "label": "Risograph Print",
       "description": "Limited-ink halftone graphic print",
-      "sprite": "sprites/risograph.webp?v=b89138b2",
+      "sprite": "sprites/risograph.webp?v=9ef62eb3",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 2
@@ -44,7 +44,7 @@
       "track": "narrative",
       "label": "Stained Glass",
       "description": "Jewel-toned glass panels with dark leading",
-      "sprite": "sprites/stained_glass.webp?v=579f5236",
+      "sprite": "sprites/stained_glass.webp?v=fa6aa0d7",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 2
@@ -54,7 +54,7 @@
       "track": "chronicle",
       "label": "Gouache Storybook",
       "description": "Warm hand-painted gouache scenes capturing people, places, and daily life",
-      "sprite": "sprites/ghibli_gouache.webp?v=482d88b4",
+      "sprite": "sprites/ghibli_gouache.webp?v=a1c06cf0",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 2
@@ -64,7 +64,7 @@
       "track": "chronicle",
       "label": "Ligne Claire",
       "description": "Crisp ink-and-wash vignettes of everyday moments, people, and objects",
-      "sprite": "sprites/ligne_claire.webp?v=83004a49",
+      "sprite": "sprites/ligne_claire.webp?v=b259d8d4",
       "tileSize": 128,
       "spriteCols": 30,
       "spriteRows": 2
@@ -815,6 +815,22 @@
         1
       ],
       "color": "#c0bbb2",
+      "styles": [
+        "ink_wash",
+        "geometric_light",
+        "risograph",
+        "stained_glass",
+        "ghibli_gouache",
+        "ligne_claire"
+      ]
+    },
+    "2026-12": {
+      "index": 47,
+      "spritePos": [
+        17,
+        1
+      ],
+      "color": "#413e41",
       "styles": [
         "ink_wash",
         "geometric_light",
