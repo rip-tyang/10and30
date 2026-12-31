@@ -66,7 +66,8 @@ a pack in a temporary checkout if you lack the complete cache.
 - Conflict-prone files include [config.yaml](config.yaml),
   [requirements.txt](requirements.txt), [requirements-dev.txt](requirements-dev.txt),
   [the style registry](pipeline/generate.py) (`DEFAULT_STYLE_ORDER`),
-  [the track groups](site/app.js), [the manifest](dist/manifest.json), and
+  [the track groups](site/app.js), [the yearly collection](site/year.js),
+  [the manifest](dist/manifest.json), and
   [the Pages workflow](.github/workflows/deploy-pages.yml). Coordinate
   corresponding `site/` and `dist/` changes and shared sprite updates.
 

@@ -17,7 +17,6 @@ concurrency:
 
 jobs:
   check:
-    if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
     uses: ./.github/workflows/check.yml

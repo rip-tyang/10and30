@@ -40,3 +40,7 @@ class ArchiveSmokeTest(unittest.TestCase):
                 self.assertIn(style_id, styles)
                 tile = DIST_DIR / "tiles" / style_id / f"{month}.webp"
                 self.assertTrue(tile.is_file(), str(tile))
+
+    def test_no_markdown_docs_in_dist(self) -> None:
+        stray_docs = [str(p.relative_to(DIST_DIR)) for p in sorted(DIST_DIR.rglob("*.md"))]
+        self.assertEqual(stray_docs, [])

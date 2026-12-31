@@ -8,10 +8,10 @@ PNG export. Its optional `year` and `style` query parameters identify a
 collection. Keep the gallery and export on the same year and style filter.
 
 - Edit the source files here and sync changed runtime assets to `dist/` when
-  publishing. The packer copies non-hidden files recursively, so it also
-  copies these agent docs. [The deploy workflow](../.github/workflows/deploy-pages.yml)
-  uploads `dist/` as-is. Keep these docs public-safe and omit their copies
-  when staging a packed bundle.
+  publishing. The packer copies non-hidden runtime files recursively and skips
+  Markdown docs (`*.md`), and the privacy audit rejects any `.md` files in
+  `dist/`. [The deploy workflow](../.github/workflows/deploy-pages.yml)
+  uploads `dist/` as-is.
 - Serve the bundle over HTTP because initialization fetches the manifest.
 - Month `index` is a calendar offset from `grid.startMonth`. `spritePos` is
   a compact coordinate among compiled months, shared across style sprites.

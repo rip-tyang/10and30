@@ -108,12 +108,16 @@ def _file_short_hash(path: Path) -> str:
 
 
 def _copy_site_assets() -> int:
-    """Copy static frontend files from site/ into dist/ (if site/ exists)."""
+    """Copy static frontend runtime files from site/ into dist/ (excluding Markdown docs)."""
     if not SITE_DIR.exists():
         return 0
     copied = 0
     for item in SITE_DIR.rglob("*"):
-        if item.is_file() and not item.name.startswith("."):
+        if (
+            item.is_file()
+            and not item.name.startswith(".")
+            and item.suffix.lower() != ".md"
+        ):
             rel = item.relative_to(SITE_DIR)
             dest = DIST_DIR / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -335,7 +339,13 @@ def audit_dist(config: Optional[dict] = None, source_override: Optional[str] = N
             if leaked_keys:
                 errors.append(f"{wf.relative_to(REPO_ROOT)}: Pillow metadata keys {leaked_keys}")
 
-    # 2. Text/JSON privacy scan against raw notes & private strings
+    # 2. Reject any stray Markdown/repo guidance files inside dist/
+    for md_file in sorted(DIST_DIR.rglob("*.md")):
+        errors.append(
+            f"{md_file.relative_to(REPO_ROOT)}: repository Markdown file must not be published in dist/"
+        )
+
+    # 3. Text/JSON privacy scan against raw notes & private strings
     text_exts = {".json", ".html", ".css", ".js", ".txt", ".xml", ".svg"}
     dist_texts: List[Tuple[Path, str]] = []
     for f in sorted(DIST_DIR.rglob("*")):
